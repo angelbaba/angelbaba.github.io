@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>金大爷博客</title><link>https://angelbaba.github.io</link><description>小小博客拿下 heihei</description><copyright>金大爷博客</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://avatars.githubusercontent.com/u/45415907?v=4&amp;size=64</url><title>avatar</title><link>https://angelbaba.github.io</link></image><lastBuildDate>Sat, 05 Dec 2026 09:07:19 +0000</lastBuildDate><managingEditor>金大爷博客</managingEditor><ttl>60</ttl><webMaster>金大爷博客</webMaster><item><title>18 秒搭建博客</title><link>https://angelbaba.github.io/post/18%20-miao-da-jian-bo-ke.html</link><description># 关于gmeek18秒搭建博客
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>金大爷博客</title><link>https://angelbaba.github.io</link><description>小小博客拿下 heihei</description><copyright>金大爷博客</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://avatars.githubusercontent.com/u/45415907?v=4&amp;size=64</url><title>avatar</title><link>https://angelbaba.github.io</link></image><lastBuildDate>Sun, 06 Dec 2026 07:18:26 +0000</lastBuildDate><managingEditor>金大爷博客</managingEditor><ttl>60</ttl><webMaster>金大爷博客</webMaster><item><title>01-搭建博客</title><link>https://angelbaba.github.io/post/01--da-jian-bo-ke.html</link><description># 关于gmeek18秒搭建博客
 [gmeek项目](https://github.com/Meekdai/Gmeek)
 [YouTube教程](https://www.youtube.com/watch?v=R3KeW4xHhx8)
 
@@ -26,4 +26,4 @@
 
 &lt;img width='1155' height='241' alt='image' src='https://github.com/user-attachments/assets/280fc80a-1048-40d2-8915-df079bfa3c5a' /&gt;
 -结尾，markdown 关于链接的语法
-[链接语法](https://markdown.com.cn/basic-syntax/links.html)。</description><guid isPermaLink="true">https://angelbaba.github.io/post/18%20-miao-da-jian-bo-ke.html</guid><pubDate>Sat, 05 Dec 2026 07:09:16 +0000</pubDate></item></channel></rss>
+[链接语法](https://markdown.com.cn/basic-syntax/links.html)。</description><guid isPermaLink="true">https://angelbaba.github.io/post/01--da-jian-bo-ke.html</guid><pubDate>Sat, 05 Dec 2026 07:09:16 +0000</pubDate></item></channel></rss>
