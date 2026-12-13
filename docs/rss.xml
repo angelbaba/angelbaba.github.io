@@ -1,5 +1,15 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>洋洋博客</title><link>https://angelbaba.github.io</link><description>小小博客拿下</description><copyright>洋洋博客</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://avatars.githubusercontent.com/u/45415907?v=4&amp;size=64</url><title>avatar</title><link>https://angelbaba.github.io</link></image><lastBuildDate>Wed, 09 Dec 2026 14:12:53 +0000</lastBuildDate><managingEditor>洋洋博客</managingEditor><ttl>60</ttl><webMaster>洋洋博客</webMaster><item><title>02宝塔面板+frp+软路由实现内网穿透 (vps需自费)</title><link>https://angelbaba.github.io/post/02-bao-ta-mian-ban-%2Bfrp%2B-ruan-lu-you-shi-xian-nei-wang-chuan-tou-%20%28vps-xu-zi-fei-%29.html</link><description>真的是太棒了。</description><guid isPermaLink="true">https://angelbaba.github.io/post/02-bao-ta-mian-ban-%2Bfrp%2B-ruan-lu-you-shi-xian-nei-wang-chuan-tou-%20%28vps-xu-zi-fei-%29.html</guid><pubDate>Wed, 09 Dec 2026 14:08:20 +0000</pubDate></item><item><title>01-搭建博客</title><link>https://angelbaba.github.io/post/01--da-jian-bo-ke.html</link><description># 关于gmeek18秒搭建博客
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>洋洋博客</title><link>https://angelbaba.github.io</link><description>小小博客拿下</description><copyright>洋洋博客</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://avatars.githubusercontent.com/u/45415907?v=4&amp;size=64</url><title>avatar</title><link>https://angelbaba.github.io</link></image><lastBuildDate>Sun, 13 Dec 2026 02:32:57 +0000</lastBuildDate><managingEditor>洋洋博客</managingEditor><ttl>60</ttl><webMaster>洋洋博客</webMaster><item><title>03-typora主题切换</title><link>https://angelbaba.github.io/post/03-typora-zhu-ti-qie-huan.html</link><description># Markdown编辑器typora的主题切换
+* 主题安装 
+[主题地址](https://theme.typora.io/)
+* 安装路径
+设置-偏好设置-外观-打开主题文件夹
+
+&lt;img width='1717' height='882' alt='image' src='https://github.com/user-attachments/assets/32fe50f2-df71-4672-84ee-df71902bbfc2' /&gt;
+
+将下载的主题zip解压，将里面的文件直接复制到当前路径下
+
+&lt;img width='881' height='709' alt='image' src='https://github.com/user-attachments/assets/9734b1fb-dc2e-4b18-acf7-4df459b00bb1' /&gt;。</description><guid isPermaLink="true">https://angelbaba.github.io/post/03-typora-zhu-ti-qie-huan.html</guid><pubDate>Sun, 13 Dec 2026 02:32:32 +0000</pubDate></item><item><title>02宝塔面板+frp+软路由实现内网穿透 (vps需自费)</title><link>https://angelbaba.github.io/post/02-bao-ta-mian-ban-%2Bfrp%2B-ruan-lu-you-shi-xian-nei-wang-chuan-tou-%20%28vps-xu-zi-fei-%29.html</link><description>真的是太棒了。</description><guid isPermaLink="true">https://angelbaba.github.io/post/02-bao-ta-mian-ban-%2Bfrp%2B-ruan-lu-you-shi-xian-nei-wang-chuan-tou-%20%28vps-xu-zi-fei-%29.html</guid><pubDate>Wed, 09 Dec 2026 14:08:20 +0000</pubDate></item><item><title>01-搭建博客</title><link>https://angelbaba.github.io/post/01--da-jian-bo-ke.html</link><description># 关于gmeek18秒搭建博客
 [gmeek项目](https://github.com/Meekdai/Gmeek)
 [YouTube教程](https://www.youtube.com/watch?v=R3KeW4xHhx8)
 
