@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html data-color-mode="light" data-dark-theme="dark" data-light-theme="light" lang="zh-CN">
+<head>
+    <meta content="text/html; charset=utf-8" http-equiv="content-type" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    
+    <link rel="icon" href="https://avatars.githubusercontent.com/u/45415907?v=4&size=64"><script>
+        let theme = localStorage.getItem("meek_theme") || "light";
+        document.documentElement.setAttribute("data-color-mode", theme);
+    </script>
+<meta name="description" content="作为初级数据分析/ETL 工程师，练习“复杂 SQL”其实包含两个维度：**业务分析逻辑**（窗口函数、多维聚合、留存/漏斗等）和**数仓工程落地**（数据清洗去重、分层建模、拉链表、增量更新与执行效率）。">
+<meta property="og:title" content="04sql提升">
+<meta property="og:description" content="作为初级数据分析/ETL 工程师，练习“复杂 SQL”其实包含两个维度：**业务分析逻辑**（窗口函数、多维聚合、留存/漏斗等）和**数仓工程落地**（数据清洗去重、分层建模、拉链表、增量更新与执行效率）。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://angelbaba.github.io/post/04sql-ti-sheng.html">
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/45415907?v=4&size=64">
+<title>04sql提升</title>
+
+
+
+</head>
+<style>
+body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
+#header{display:flex;padding-bottom:8px;border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted));margin-bottom: 16px;}
+#footer {margin-top:64px; text-align: center;font-size: small;}
+
+</style>
+
+<style>
+.postTitle{margin: auto 0;font-size:40px;font-weight:bold;}
+.title-right{display:flex;margin:auto 0 0 auto;}
+.title-right .circle{padding: 14px 16px;margin-right:8px;}
+#postBody{border-bottom: 1px solid var(--color-border-default);padding-bottom:36px;}
+#postBody hr{height:2px;}
+#cmButton{height:48px;margin-top:48px;}
+#comments{margin-top:64px;}
+.g-emoji{font-size:24px;}
+@media (max-width: 600px) {
+    body {padding: 8px;}
+    .postTitle{font-size:24px;}
+}
+
+</style>
+
+
+
+
+<body>
+    <div id="header">
+<h1 class="postTitle">04sql提升</h1>
+<div class="title-right">
+    <a href="https://angelbaba.github.io" id="buttonHome" class="btn btn-invisible circle" title="首页">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathHome" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+    <a href="https://github.com/angelbaba/angelbaba.github.io/issues/4" target="_blank" class="btn btn-invisible circle" title="Issue">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathIssue" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+
+    <a class="btn btn-invisible circle" onclick="modeSwitch();" title="切换主题">
+        <svg class="octicon" width="16" height="16" >
+            <path id="themeSwitch" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+
+</div>
+</div>
+    <div id="content">
+<div class="markdown-body" id="postBody"><p>作为初级数据分析/ETL 工程师，练习“复杂 SQL”其实包含两个维度：<strong>业务分析逻辑</strong>（窗口函数、多维聚合、留存/漏斗等）和<strong>数仓工程落地</strong>（数据清洗去重、分层建模、拉链表、增量更新与执行效率）。</p>
+<p>下面按 <strong>刷题平台 → 实战项目 → 课程与书籍 → 练习路线</strong> 四个部分，给你整理一套最贴合 ETL 实际工作的推荐清单：</p>
+<hr>
+<h3>一、 刷题平台（专攻复杂查询逻辑）</h3>
+<p>如果平时工作里的 SQL 偏简单，建议先通过高质量题库把<strong>窗口函数、CTE、自连接、断岛问题</strong>练成肌肉记忆。</p>
+<ol>
+<li><strong>牛客网（Nowcoder）—— SQL 进阶与大厂真题</strong></li>
+</ol>
+<ul>
+<li><strong>特点</strong>：非常贴合国内互联网业务场景（电商 GMV、用户次日/7日留存、连续登录、播放完播率等）。</li>
+<li><strong>推荐刷法</strong>：直接刷“SQL 进阶挑战”和“大厂面试真题”，跳过基础的增删改查。</li>
+</ul>
+<ol start="2">
+<li><strong>LeetCode（力扣）—— Database 专区</strong></li>
+</ol>
+<ul>
+<li><strong>特点</strong>：逻辑严谨，边界条件（如 <code class="notranslate">NULL</code> 值、并列排名、空表）极其刁钻，很适合锻炼写 ETL 时的防错意识。</li>
+<li><strong>推荐刷法</strong>：优先刷完官方的 <strong>SQL 50</strong> 题单，然后直接筛选 <strong>Medium（中等）和 Hard（困难）</strong> 难度的题。</li>
+</ul>
+<ol start="3">
+<li><strong>DataLemur / StrataScratch（英文平台，强烈推荐）</strong></li>
+</ol>
+<ul>
+<li><strong>特点</strong>：收录了大量硅谷大厂真实的数据分析师/数据工程师面试题，底层多为 PostgreSQL，比 LeetCode 更贴近真实的数据分析与指标口径计算。</li>
+<li><strong>推荐刷法</strong>：免费的题目质量已经很高，重点练里面的 Window Functions 和复杂时间序列题。</li>
+</ul>
+<hr>
+<h3>二、 实战项目推荐（练 ETL 链路与数仓建模）</h3>
+<p>刷题只能练“单条 SQL 的技巧”，ETL 工程师真正的硬实力体现在<strong>把杂乱的原始表，通过几十上百行分层 SQL 加工成干净的宽表和指标表</strong>。</p>
+<h4>项目 1：基于 Kaggle 真实电商数据集自建轻量级数仓（最推荐）</h4>
+<ul>
+<li>
+<p><strong>数据集</strong>：<strong>Brazilian E-Commerce Public Dataset by Olist</strong>（Kaggle 免费下载）。</p>
+</li>
+<li>
+<p><strong>为什么选它</strong>：它包含订单、商品、支付、物流、评价、客户、卖家等 <strong>9 张强关联表</strong>，约 10 万条真实记录，包含大量真实世界的脏数据（重复、缺失、多笔支付对应一个订单等）。</p>
+</li>
+<li>
+<p><strong>技术栈建议</strong>：本地用 Docker 起一个 <strong>PostgreSQL</strong>（或直接用单文件数据库 <strong>DuckDB</strong>），配合 <strong>dbt (data build tool)</strong> 来管理 SQL 脚本。</p>
+</li>
+<li>
+<p><strong>你可以自己设计的 ETL 练习任务</strong>：</p>
+</li>
+</ul>
+<ol>
+<li><strong>ODS → DWD（清洗层）</strong>：处理一对多发散问题（例如一个订单多种支付方式合并）、时间戳统一、异常金额过滤、主键去重。</li>
+<li><strong>DIM（维度层）</strong>：模拟每日增量数据，用 SQL 实现拉链表（SCD Type 2）来记录商品价格或卖家状态的历史变化。</li>
+<li><strong>DWS → ADS（汇总与应用层）</strong>：用多层 CTE 编写复杂 SQL，产出 <strong>RFM 用户分层模型</strong>、<strong>各品类复购率</strong>、<strong>物流延迟率的分位数统计（P50/P90）</strong>、<strong>月度 GMV 同比/环比及累计值</strong>。</li>
+</ol>
+<h4>项目 2：国内经典“电商离线数仓”项目（拆解大厂 ETL 脚本）</h4>
+<ul>
+<li><strong>资源</strong>：B站搜索 <strong>尚硅谷《电商数仓》</strong>（免费且体系极全）。</li>
+<li><strong>怎么练最省时间</strong>：</li>
+<li>如果你的目标是练 SQL 而不是运维集群，<strong>不需要把 Hadoop/Flume/Kafka 整套大数据环境从头搭一遍</strong>。</li>
+<li>直接把它的建表语句、模拟数据脚本和数仓设计文档下下来，重点研究并亲手重写它从 <strong>ODS → DIM → DWD → DWS → ADS</strong> 的全部 Hive SQL 脚本。</li>
+<li><strong>核心收获</strong>：你能接触到大量真实 ETL 场景的 SQL 写法——比如<strong>全量表与增量表合并、拉链表回溯、用户行为路径/漏斗转换、多维分析（<code class="notranslate">GROUPING SETS</code> / <code class="notranslate">ROLLUP</code> / <code class="notranslate">CUBE</code>）</strong>。</li>
+</ul>
+<h4>项目 3：Data Engineering Zoomcamp（现代化 ELT 工程项目）</h4>
+<ul>
+<li><strong>资源</strong>：GitHub 搜索 <code class="notranslate">DataTalksClub/data-engineering-zoomcamp</code>（完全免费开源）。</li>
+<li><strong>核心数据</strong>：纽约出租车（NYC Taxi）千万级真实出行数据。</li>
+<li><strong>核心收获</strong>：重点看它的 <strong>Analytics Engineering (dbt)</strong> 模块，学习如何用现代数据工程的思路写模块化、可测试、带数据稽核（Data Quality Checks）的复杂 SQL。</li>
+</ul>
+<hr>
+<h3>三、 推荐课程与书籍（突破思维瓶颈）</h3>
+<ul>
+<li>
+<p><strong>免费线上课程</strong>：</p>
+</li>
+<li>
+<p><strong>Mode Analytics - Advanced SQL Tutorial</strong>：业内口碑极佳的免费交互式教程，专门讲分析型复杂 SQL（子查询优化、窗口函数实战、日期时间清洗、透视表等）。</p>
+</li>
+<li>
+<p><strong>dbt Learn（dbt Fundamentals）</strong>：dbt 官方免费课。做 ETL 写复杂 SQL，光会写语法不够，还要学怎么通过分层、宏（Macros）和依赖关系，避免写出“500行没人敢改的屎山 SQL”。</p>
+</li>
+<li>
+<p><strong>B站专项课</strong>：搜索“<strong>Hive SQL 调优</strong>”或“<strong>数仓建模实战</strong>”，重点看讲解<strong>数据倾斜处理、MapJoin、分区裁剪</strong>的章节。</p>
+</li>
+<li>
+<p><strong>必读进阶书籍</strong>：</p>
+</li>
+<li>
+<p><strong>《SQL进阶教程》（MICK 著）</strong>：<strong>强烈推荐</strong>。很多初级工程师写不好复杂 SQL，是因为还在用“循环/过程式思维”写 SQL。这本书专门教你用<strong>面向集合的思维</strong>去写自连接、复杂 <code class="notranslate">CASE WHEN</code>、<code class="notranslate">HAVING</code> 集合运算、查找缺失编号和区间合并。</p>
+</li>
+<li>
+<p><strong>《SQL反模式》</strong>：专门盘点数据库设计与复杂查询中常见的坑，能帮你提前避开很多线上 ETL 故障。</p>
+</li>
+</ul>
+<hr>
+<h3>四、 给初级 ETL 工程师的 4 个刻意练习方向</h3>
+<p>在练上述项目或刷题时，建议把精力集中在以下 4 类最值钱的技能上：</p>
+<ol>
+<li><strong>熟练用 CTE（<code class="notranslate">WITH ... AS</code>）代替多层嵌套子查询</strong>：把几百行的复杂 ETL 拆成清晰的逻辑步骤，既方便排查中间层数据发散，也方便同事 Review。</li>
+<li><strong>攻克 ETL 6 大经典复杂场景</strong>：</li>
+</ol>
+<ul>
+<li><strong>分组取最新/TopN</strong>（如按最新入职时间/状态去重保留一条有效记录）</li>
+<li><strong>断岛问题（Gaps and Islands）</strong>：计算连续登录 N 天、连续上涨天数、会话（Session）切分</li>
+<li><strong>留存与漏斗</strong>：次日/7日/30日留存率矩阵、转化漏斗</li>
+<li><strong>滑动窗口统计</strong>：近 7 天移动平均、截至当日的年内累计（YTD）</li>
+<li><strong>行列转换</strong>：<code class="notranslate">CASE WHEN</code> + 聚合（静态透视），或使用数组/JSON 展开（<code class="notranslate">EXPLODE</code> / <code class="notranslate">UNNEST</code>）</li>
+<li><strong>缓慢变化维（SCD Type 2）</strong>：用 SQL 拼接历史表与当日增量表生成拉链表</li>
+</ul>
+<ol start="3">
+<li><strong>养成“防发散、防丢数”的稽核习惯</strong>：多表 <code class="notranslate">LEFT JOIN</code> 之前，先确认右表的关联键是否唯一（<code class="notranslate">GROUP BY key HAVING COUNT(*) &gt; 1</code>），写完 SQL 习惯性对比关联前后的总行数与核心金额汇总。</li>
+<li><strong>开始看执行计划（<code class="notranslate">EXPLAIN</code>）</strong>：理解过滤条件应该写在 <code class="notranslate">ON</code> 还是 <code class="notranslate">WHERE</code>、什么情况下会导致索引失效或全表扫描、大表 Join 大表时如何先聚合再关联。</li>
+</ol>
+<hr>
+<p>你目前在工作里主要用的是哪种数据库/引擎（比如 MySQL、PostgreSQL、Oracle，还是 Hive / Spark SQL / ClickHouse）？如果你告诉我你常用的引擎和目前觉得最头疼的一类场景，我可以直接给你出几道贴近真实 ETL 业务的综合实战题，或者帮你拆解一个具体的数仓表建模案例。</p></div>
+<div style="font-size:small;margin-top:8px;float:right;"></div>
+
+<button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
+<div class="comments" id="comments"></div>
+
+</div>
+    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://angelbaba.github.io">洋洋博客</a></div>
+<div id="footer2">
+    <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
+</div>
+
+<script>
+var now=new Date();
+document.getElementById("copyrightYear").innerHTML=now.getFullYear();
+
+if(""!=""){
+    var startSite=new Date("");
+    var diff=now.getTime()-startSite.getTime();
+    var diffDay=Math.floor(diff/(1000*60*60*24));
+    document.getElementById("runday").innerHTML="网站运行 "+diffDay+" 天"+" • ";
+}
+</script></div>
+</body>
+<script>
+var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z'};
+var utterancesLoad=0;
+
+let themeSettings={
+    "dark": ["dark","moon","#00f0ff","dark-blue"],
+    "light": ["light","sun","#ff5000","github-light"],
+    "auto": ["auto","sync","","preferred-color-scheme"]
+};
+function changeTheme(mode, icon, color, utheme){
+    document.documentElement.setAttribute("data-color-mode",mode);
+    document.getElementById("themeSwitch").setAttribute("d",value=IconList[icon]);
+    document.getElementById("themeSwitch").parentNode.style.color=color;
+    if(utterancesLoad==1){utterancesTheme(utheme);}
+}
+function modeSwitch(){
+    let currentMode=document.documentElement.getAttribute('data-color-mode');
+    let newMode = currentMode === "light" ? "dark" : currentMode === "dark" ? "auto" : "light";
+    localStorage.setItem("meek_theme", newMode);
+    if(themeSettings[newMode]){
+        changeTheme(...themeSettings[newMode]);
+    }
+}
+function utterancesTheme(theme){
+    const message={type:'set-theme',theme: theme};
+    const iframe=document.getElementsByClassName('utterances-frame')[0];
+    iframe.contentWindow.postMessage(message,'https://utteranc.es');
+}
+if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
+console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+</script>
+
+<script>
+document.getElementById("pathHome").setAttribute("d",IconList["home"]);
+document.getElementById("pathIssue").setAttribute("d",IconList["github"]);
+
+
+
+function openComments(){
+    cm=document.getElementById("comments");
+    cmButton=document.getElementById("cmButton");
+    cmButton.disabled=true;
+    cmButton.innerHTML="loading";
+    span=document.createElement("span");
+    span.setAttribute("class","AnimatedEllipsis");
+    cmButton.appendChild(span);
+
+    script=document.createElement("script");
+    script.setAttribute("src","https://utteranc.es/client.js");
+    script.setAttribute("repo","angelbaba/angelbaba.github.io");
+    script.setAttribute("issue-term","title");
+    
+    if(localStorage.getItem("meek_theme")=="dark"){script.setAttribute("theme","dark-blue");}
+    else if(localStorage.getItem("meek_theme")=="light") {script.setAttribute("theme","github-light");}
+    else{script.setAttribute("theme","preferred-color-scheme");}
+    
+    script.setAttribute("crossorigin","anonymous");
+    script.setAttribute("async","");
+    cm.appendChild(script);
+
+    int=self.setInterval("iFrameLoading()",200);
+}
+
+function iFrameLoading(){
+    var utterances=document.getElementsByClassName('utterances');
+    if(utterances.length==1){
+        if(utterances[0].style.height!=""){
+            utterancesLoad=1;
+            int=window.clearInterval(int);
+            document.getElementById("cmButton").style.display="none";
+            console.log("utterances Load OK");
+        }
+    }
+}
+
+
+
+</script>
+
+
+</html>
