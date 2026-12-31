@@ -1,5 +1,12 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>洋洋博客</title><link>https://angelbaba.github.io</link><description>小小博客拿下</description><copyright>洋洋博客</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://avatars.githubusercontent.com/u/45415907?v=4&amp;size=64</url><title>avatar</title><link>https://angelbaba.github.io</link></image><lastBuildDate>Mon, 28 Dec 2026 14:39:02 +0000</lastBuildDate><managingEditor>洋洋博客</managingEditor><ttl>60</ttl><webMaster>洋洋博客</webMaster><item><title>05博客模板</title><link>https://angelbaba.github.io/post/05-bo-ke-mo-ban.html</link><description>---
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>洋洋博客</title><link>https://angelbaba.github.io</link><description>小小博客拿下</description><copyright>洋洋博客</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://avatars.githubusercontent.com/u/45415907?v=4&amp;size=64</url><title>avatar</title><link>https://angelbaba.github.io</link></image><lastBuildDate>Thu, 31 Dec 2026 16:59:17 +0000</lastBuildDate><managingEditor>洋洋博客</managingEditor><ttl>60</ttl><webMaster>洋洋博客</webMaster><item><title>06obsidian双链教程</title><link>https://angelbaba.github.io/post/06obsidian-shuang-lian-jiao-cheng.html</link><description>- ## 基础语法
+[[]]  所有的语法都在双中括号里
+![image.png](https://cdn.jsdelivr.net/gh/angelbaba/picTU/default/20270101005510348.png)
+#是指段落 ^是具体块 | 后面跟着别名
+- ## 查看双链关系网
+![image.png](https://cdn.jsdelivr.net/gh/angelbaba/picTU/default/20270101005636488.png)
+![image.png](https://cdn.jsdelivr.net/gh/angelbaba/picTU/default/20270101005723546.png)
+。</description><guid isPermaLink="true">https://angelbaba.github.io/post/06obsidian-shuang-lian-jiao-cheng.html</guid><pubDate>Thu, 31 Dec 2026 16:58:45 +0000</pubDate></item><item><title>05博客模板</title><link>https://angelbaba.github.io/post/05-bo-ke-mo-ban.html</link><description>---
 title: '文章标题（模板）'
 date: 2026-12-26
 lastmod: 2026-12-26
